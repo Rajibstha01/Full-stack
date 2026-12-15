@@ -1,0 +1,4 @@
+workshop/config.php
+Tutorial/uploads/*
+Tutorial/!uploads/.gitkeep
+Tutorial/config.php

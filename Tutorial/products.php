@@ -45,27 +45,19 @@ $products = $stmt->fetchAll();
     <?php endif; ?>
 
     <table>
+    <tr><th>Name</th><th>Price</th><th>Actions</th></tr>
+    <?php foreach ($products as $row): ?>
         <tr>
-            <th>Image</th><th>Name</th><th>Price</th><th>Actions</th>
+            <td><?= htmlspecialchars($row['ProductName']) ?></td>
+            <td><?= htmlspecialchars($row['Price']) ?></td>
+            <td>
+                <a href="edit.php?id=<?= (int) $row['ProductID'] ?>">Edit</a>
+                <a href="delete.php?id=<?= (int) $row['ProductID'] ?>">Delete</a>
+            </td>
         </tr>
-        <?php foreach ($products as $row): ?>
-            <tr>
-                <td>
-                    <?php if ($row['ProductImage']): ?>
-                        <img src="uploads/<?= htmlspecialchars($row['ProductImage']) ?>"
-                             alt="<?= htmlspecialchars($row['ProductName']) ?>"
-                             width="80">
-                    <?php endif; ?>
-                </td>
-                <td><?= htmlspecialchars($row['ProductName']) ?></td>
-                <td><?= htmlspecialchars($row['Price']) ?></td>
-                <td>
-                    <a href="edit.php?id=<?= (int) $row['ProductID'] ?>">Edit</a>
-                    <a href="delete.php?id=<?= (int) $row['ProductID'] ?>">Delete</a>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
+    <?php endforeach; ?>
+</table>
+
 
     <p>Page:
         <?php for ($i = 1; $i <= $totalPages; $i++): ?>
